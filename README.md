@@ -27,6 +27,7 @@ Python 3 · Tkinter · pandas · NetworkX · Matplotlib · Requests · Pillow ·
 
 ```bash
 pip install requests pandas matplotlib networkx pillow
+export TMDB_API_KEY=your_tmdb_api_key   # Windows PowerShell: $env:TMDB_API_KEY="..."
 python main.py
 ```
 

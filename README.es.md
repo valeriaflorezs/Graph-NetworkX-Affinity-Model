@@ -36,6 +36,9 @@ El núcleo técnico reside en la construcción y visualización de un **Grafo Bi
 # Instalar dependencias
 pip install requests pandas matplotlib networkx pillow
 
+# Configurar tu API key de TMDB (PowerShell: $env:TMDB_API_KEY="...")
+export TMDB_API_KEY=tu_api_key_de_tmdb
+
 # Ejecutar el script 
 python main.py
 ```
