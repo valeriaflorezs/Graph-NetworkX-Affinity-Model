@@ -1,42 +1,41 @@
-# 🔗 Graph NetworkX: Modelado y Visualización de Afinidad por Género
+# Graph NetworkX: Genre Affinity Model
 
-Este proyecto es una aplicación de escritorio desarrollada en Python (`tkinter`) cuyo objetivo principal es demostrar la implementación de la **Teoría de Grafos** para el modelado de la afinidad de un usuario en un sistema de recomendación de películas.
+**English** · [Español](README.es.md)
 
-El núcleo técnico reside en la construcción y visualización de un **Grafo Bipartito Ponderado** utilizando la librería `NetworkX`.
+Desktop app (Tkinter) that models a user's movie-genre preferences as a **weighted bipartite graph**. The user swipes through popular movies from the TMDB API; each "like" increases the weight of the edge between the user and that movie's genres, and the result is shown as an affinity matrix and a NetworkX graph.
 
----
+## Features
 
-## ✨ Conceptos de Ciencia de Datos Demostrados
+- **Swipe interface:** like or dislike movies by dragging the poster (Tkinter + Pillow).
+- **Affinity matrix:** a pandas DataFrame of user × genre weights, updated on every like.
+- **Graph view:** a user node connected to genre nodes, with edge width proportional to affinity (NetworkX + Matplotlib).
+- **Recommendations:** suggests popular movies from the user's top genres.
 
-| Componente | Tecnología | Valor Algorítmico / DS |
-| :--- | :--- | :--- |
-| **Modelado de Datos** | **Pandas DataFrame** | Creación y manipulación de la **Matriz de Afinidad Usuario-Género** (la representación tabular del grafo bipartito). |
-| **Teoría de Grafos** | **NetworkX, Matplotlib** | Construcción de un **Grafo de Preferencias** donde los pesos de las aristas representan la fuerza de la afinidad del usuario con cada género. |
-| **Interacción** | **Tkinter (GUI)** | Implementación del patrón "Swipe" (arrastrar) para recolectar datos de afinidad en tiempo real. |
-| **API/Datos** | **TMDB API** | Integración de servicios web externos para obtener datos de películas (títulos, pósters, géneros). |
-| **Visualización** | **Matplotlib** | Generación de la visualización del grafo que permite inspeccionar las preferencias ponderadas del usuario. |
+## How it works
 
-## ⚙️ Flujo del Modelo
+1. Movies and genres are fetched from the TMDB API.
+2. Each like adds weight to the genres of that movie in the affinity matrix.
+3. At the end, the app shows the matrix, the weighted graph and genre-based recommendations.
 
-1.  **Entrada:** El usuario interactúa con la interfaz (UI) y desliza las películas con "Me gusta".
-2.  **Ponderación:** Por cada "Me gusta", la matriz de afinidad (Pandas DataFrame) incrementa el peso del género asociado.
-3.  **Visualización:** Una vez finalizada la recolección, se utiliza **NetworkX** para renderizar un grafo donde el nodo central es el `Usuario`, conectado a los nodos `Género`, con el grosor de las aristas reflejando las preferencias ponderadas.
+This project was the graph-modeling first step for [Swipe & Watch](https://github.com/valeriaflorezs/Swipe-Watch), where the same affinity logic is combined with k-Nearest Neighbors.
 
-## 💻 Requisitos y Ejecución
+## Tech stack
 
-* **Lenguaje:** Python 3.x
-* **Librerías Clave:** `tkinter`, `requests`, `pandas`, `matplotlib`, `networkx`, `Pillow` (PIL).
-* **Entorno:** Aplicación de escritorio.
+Python 3 · Tkinter · pandas · NetworkX · Matplotlib · Requests · Pillow · TMDB API
 
-### Ejecución Local
+## Getting started
 
 ```bash
-# Instalar dependencias
 pip install requests pandas matplotlib networkx pillow
-
-# Ejecutar el script (asumiendo que el archivo se llama main_tkinter.py)
-python main_tkinter.py
+python main.py
 ```
-##  💡 Nota del Desarrollador (Conexión con otros proyectos)
-Este proyecto valida la Fase 1 (Modelado de Grafos) de mi trabajo en sistemas de recomendación. La lógica de la matriz de afinidad y visualización es el paso base para mi proyecto más avanzado de inferencia:
-[Swipe & Watch (ML)](https://github.com/valeriaflorezs/Swipe-Watch): Donde esta lógica de afinidad se combinó con el algoritmo k-Nearest Neighbors (k-NN) para la clasificación y predicción de nuevas películas.
+
+## Project structure
+
+```
+main.py   # TMDB client, Tkinter app, affinity matrix and graph
+```
+
+## Author
+
+**Valeria Florez Sarmiento** · [GitHub](https://github.com/valeriaflorezs)
