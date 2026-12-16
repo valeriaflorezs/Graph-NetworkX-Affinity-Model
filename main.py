@@ -7,8 +7,11 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import networkx as nx
 import random
+import os
 
-API_KEY = 'f14a6ad63fd7df06f327d2e2547cef36'
+API_KEY = os.environ.get('TMDB_API_KEY')
+if not API_KEY:
+    raise SystemExit('Falta la variable de entorno TMDB_API_KEY (tu API key de TMDB).')
 BASE_URL = 'https://api.themoviedb.org/3'
 
 def obtener_generos():
